@@ -1,0 +1,121 @@
+/* Базові стилі колонки */
+.column {
+  background: var(--column-bg);
+  border-radius: 8px;
+  padding: 12px;
+  width: 100%; /* Змінюємо на 100% ширини */
+  min-width: 280px; /* Мінімальна ширина */
+  max-width: 320px; /* Максимальна ширина */
+  box-sizing: border-box;
+  height: fit-content;
+  flex-shrink: 0; /* Забороняємо стискання */
+}
+
+/* Контейнер дошки */
+.board {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  overflow-x: auto; /* Горизонтальний скрол */
+  scrollbar-width: thin; /* Тонкий скролбар */
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  width: 100%;
+}
+
+.board::-webkit-scrollbar {
+  height: 8px;
+}
+
+.board::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+.board::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+/* Адаптація для мобільних */
+@media (max-width: 768px) {
+  .column {
+    min-width: 240px; /* Менша ширина на мобільних */
+    padding: 10px;
+  }
+  
+  .board {
+    padding: 16px 12px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .column {
+    min-width: 85vw; /* 85% ширини екрана */
+  }
+}
+
+/* Стилі для інших елементів */
+.title {
+  margin-top: 0;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.addButton {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  font-size: 0.9rem;
+}
+
+.addForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.textarea {
+  min-height: 60px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.error {
+  color: var(--error-color);
+  font-size: 0.8rem;
+  margin: 8px 0;
+}
+
+.addColumnBtn {
+  background-color: #4bce97;
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.addColumnBtn:hover {
+  background-color: #3aa16c;
+}

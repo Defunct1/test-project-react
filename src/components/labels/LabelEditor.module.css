@@ -1,0 +1,42 @@
+.labelEditor {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 1rem;
+    background-color: #f5f5f5;
+    border-radius: 10px;
+  }
+  
+  .labelEditor input[type="text"] {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .labelEditor input[type="color"] {
+    width: 50px;
+    height: 30px;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+  }
+  
+  .buttons button {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #2196f3;
+    color: white;
+  }
+  
+  .buttons button[type="button"] {
+    background-color: #e0e0e0;
+    color: #333;
+  }
+  

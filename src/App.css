@@ -1,0 +1,94 @@
+/* Дошка */
+.board {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  min-height: 80vh;
+  background-color: var(--board-bg);
+}
+
+/* Колонка */
+.column {
+  flex: 1;
+  min-width: 250px;
+  background: var(--column-bg);
+  border-radius: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 4px var(--shadow-color);
+}
+
+/* Картка задачі */
+.task-card {
+  background: var(--card-bg);
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 3px var(--shadow-color);
+}
+
+/* Кнопки в картці */
+.task-card button {
+  margin-right: 5px;
+  background: var(--button-bg);
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  color: #fff;
+  transition: background 0.3s;
+}
+
+.task-card button:hover {
+  background: var(--button-hover);
+}
+
+/* Брейкпоінти */
+:root {
+  --mobile-breakpoint: 768px;
+  --tablet-breakpoint: 1024px;
+}
+
+/* Дошка - адаптація */
+@media (max-width: 1024px) {
+  .board {
+    flex-wrap: wrap; /* Дозволяє колонкам переноситись */
+  }
+  
+  .column {
+    min-width: calc(50% - 20px); /* Дві колонки в ряд */
+  }
+}
+
+@media (max-width: 768px) {
+  .board {
+    padding: 10px;
+    gap: 12px;
+  }
+  
+  .column {
+    min-width: 100%; /* Одна колонка на весь екран */
+  }
+  
+  .task-card {
+    padding: 8px;
+  }
+  
+  .task-card button {
+    padding: 5px 8px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .board {
+    padding: 8px;
+    gap: 8px;
+  }
+  
+  .task-card button {
+    display: block;
+    width: 100%;
+    margin-bottom: 5px;
+  }
+}

@@ -1,0 +1,250 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 10px;
+}
+
+.modalContent {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 24px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.closeButton {
+  position: absolute;
+  top: 0px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--text-secondary, #5e6c84);
+  transition: color 0.2s;
+  background-color: rgba(9, 30, 66, 0.04);
+}
+
+.closeButton:hover {
+  color: var(--text-primary, #172b4d);
+  background-color: rgba(9, 30, 66, 0.08);
+}
+
+.title {
+  margin-top: 0;
+  color: var(--text-primary, #172b4d);
+  border-bottom: 1px solid var(--border-color, #dfe1e6);
+  padding-bottom: 12px;
+}
+
+.section {
+  margin-bottom: 20px;
+}
+
+.section h3 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: var(--text-secondary, #5e6c84);
+}
+
+.section p {
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--bg-secondary, #f4f5f7);
+  border-radius: 4px;
+}
+
+.moveButtons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* MVP-P1 Стилі */
+.titleInput {
+  width: calc(100% - 16px); /* Враховуємо відступ для кнопки */
+  min-height: 60px;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  resize: none;
+  margin-bottom: 16px;
+  margin-top: 8px;
+  transition: height 0.2s ease-out;
+  box-shadow: none;
+  background-color: rgba(9, 30, 66, 0.08);
+
+}
+
+.titleInput:focus {
+  outline: none;
+  border-color: var(--primary-color, #0052cc);
+}
+
+.labelContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.label {
+  padding: 4px 12px;
+  border-radius: 4px;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.label:hover {
+  opacity: 0.8;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end; /* Виправлено з "fix-end" */
+  margin-top: 20px;
+  gap: 8px;
+}
+
+/* Додаткові стилі для консистентності */
+.currentColumn {
+  color: var(--primary-color, #1b5dbe);
+  font-weight: 500;
+}
+
+/* Стилі для міток */
+.labelsHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.labelsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  background: rgba(9, 30, 66, 0.04);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.label:hover {
+  background: rgba(9, 30, 66, 0.08);
+}
+
+.labelColor {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+
+.labelText {
+  margin-right: 6px;
+  color: black;
+}
+
+.removeLabel {
+  background: none;
+  border: none;
+  color: #5e6c84;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.addLabelForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px;
+  background: rgba(9, 30, 66, 0.02);
+  border-radius: 4px;
+}
+
+.colorPicker {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.colorOption {
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.colorOption.selected::after {
+  content: '✓';
+  color: white;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+}
+
+.labelInput {
+  padding: 8px;
+  border: 1px solid #dfe1e6;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .modalContent {
+    padding: 16px;
+    max-width: 100%;
+    border-radius: 0;
+  }
+
+  .titleInput {
+    font-size: 16px;
+  }
+  
+  /* Інші мобільні стилі */
+}
+
+@media (max-width: 480px) {
+  .modalContent {
+    padding: 12px;
+  }
+  
+  /* Додаткові дрібні адаптації */
+}

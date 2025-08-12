@@ -1,0 +1,42 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light-dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #1a1a1a; /* Трохи м’якший чорний замість #000000 */
+
+  /* Глобальні змінні кольорів */
+  --board-bg: #1a2a44; /* Темно-синій для дошки */
+  --column-bg: hsl(218, 38%, 27%); /* Темно-сірий для колонок */
+  --card-bg: #ffffff;
+  --button-bg: #4a8c2f; /* Зелений для кнопок */
+  --button-hover: #3a6f25; /* Темніший зелений при наведенні */
+  --shadow-color: rgba(0, 0, 0, 0.2); /* Тінь */
+  --text-primary: #333333; /* Темно-сірий для основного тексту */
+  --text-secondary: #5e6c84;
+  --border-color: #dfe1e6;
+  --bg-secondary: #f4f5f7;
+}
+
+#root {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--board-bg); /* Фон для кореня, щоб уникнути різких країв */
+}
+
+[data-theme="dark"] {
+  --card-bg: #2d3436;
+  --text-primary: #f5f6fa;
+}
+
+.card.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+

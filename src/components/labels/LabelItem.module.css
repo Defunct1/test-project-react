@@ -1,0 +1,14 @@
+.labelItem {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    color: white;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+  
+  .labelText {
+    white-space: nowrap;
+  }
+  
